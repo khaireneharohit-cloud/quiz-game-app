@@ -1,4 +1,3 @@
-
 const questions = [
   {
     question: "भारताची राजधानी कोणती?",
@@ -147,42 +146,4 @@ function disableAnswers() {
 
 nextBtn.onclick = () => {
   if (!answered) return;
-
-  current++;
-  showQuestion();
-};
-
-function finishQuiz() {
-  clearInterval(timer);
-
-  if (score > highScore) {
-    highScore = score;
-    localStorage.setItem("quizHighScore", highScore);
-  }
-
-  questionEl.textContent = "🎉 अभिनंदन!";
-
-  answersEl.innerHTML = `
-    <h2>तुमचा Quiz पूर्ण झाला!</h2>
-    <h1 style="color:#22a45a;">
-      🏆 ${score} / ${questions.length}
-    </h1>
-    <h3 style="color:#6545c5;">
-      सर्वोच्च गुण: ${highScore}
-    </h3>
-    <p>तुम्ही खूप छान खेळलात!</p>
-  `;
-
-  timerEl.textContent = "Final Result";
-  updateScore();
-
-  nextBtn.style.display = "none";
-  restartBtn.style.display = "block";
-}
-
-restartBtn.onclick = () => {
-  current = 0;
-  score = 0;
-  updateScore();
-  showQuestion();
-};
+  
