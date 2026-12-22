@@ -1,82 +1,132 @@
 
 const questions = [
   {
-    question: "What is the capital of India?",
-    answers: ["Mumbai", "Delhi", "Pune", "Jaipur"],
-    correct: "Delhi"
+    question: "भारताची राजधानी कोणती?",
+    answers: ["मुंबई", "दिल्ली", "पुणे", "जयपूर"],
+    correct: 1
   },
   {
-    question: "How many days are in a week?",
+    question: "महाराष्ट्राची राजधानी कोणती?",
+    answers: ["नाशिक", "पुणे", "मुंबई", "नागपूर"],
+    correct: 2
+  },
+  {
+    question: "भारताचा राष्ट्रीय पक्षी कोणता?",
+    answers: ["मोर", "पोपट", "कावळा", "गरुड"],
+    correct: 0
+  },
+  {
+    question: "एका आठवड्यात किती दिवस असतात?",
     answers: ["5", "6", "7", "8"],
-    correct: "7"
+    correct: 2
   },
   {
-    question: "Which animal is called King of Jungle?",
-    answers: ["Tiger", "Lion", "Elephant", "Horse"],
-    correct: "Lion"
-  },
-  {
-    question: "What is 5 + 5?",
-    answers: ["8", "9", "10", "11"],
-    correct: "10"
-  },
-  {
-    question: "Which planet do we live on?",
-    answers: ["Mars", "Venus", "Earth", "Jupiter"],
-    correct: "Earth"
+    question: "सूर्य कोणत्या दिशेला उगवतो?",
+    answers: ["पश्चिम", "पूर्व", "उत्तर", "दक्षिण"],
+    correct: 1
   }
 ];
 
-let currentQuestion = 0;
+let current = 0;
 let score = 0;
+let time = 15;
+let timer;
+let answered = false;
 
-const questionElement = document.getElementById("question");
-const answersElement = document.getElementById("answers");
-const scoreElement = document.getElementById("score");
-const nextButton = document.getElementById("next");
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const scoreEl = document.getElementById("score");
+const timerEl = document.getElementById("timer");
+const nextBtn = document.getElementById("next");
+const restartBtn = document.getElementById("restart");
 
 function showQuestion() {
-  const q = questions[currentQuestion];
-  questionElement.textContent = q.question;
-  answersElement.innerHTML = "";
+  clearInterval(timer);
+  answered = false;
+  time = 15;
 
-  q.answers.forEach(answer => {
-    const button = document.createElement("button");
-    button.textContent = answer;
+  if (current >= questions.length) {
+    questionEl.textContent = "🎉 Quiz पूर्ण झाला!";
+    answersEl.innerHTML = "";
+    timerEl.textContent = "छान खेळलात!";
+    nextBtn.style.display = "none";
+    restartBtn.style.display = "inline-block";
+    return;
+  }
 
-    button.onclick = () => {
-      if (answer === q.correct) {
-        score++;
-        scoreElement.textContent = "Score: " + score;
-        button.style.background = "#a5f3a5";
-      } else {
-        button.style.background = "#ffaaaa";
-      }
+  const q = questions[current];
+  questionEl.textContent = q.question;
+  answersEl.innerHTML = "";
 
-      Array.from(answersElement.children).forEach(btn => {
-        btn.disabled = true;
-        if (btn.textContent === q.correct) {
-          btn.style.background = "#a5f3a5";
-        }
-      });
-    };
+  q.answers.forEach((answer, index) => {
+    const btn = document.createElement("button");
+    btn.textContent = answer;
+    btn.className = "answer-btn";
 
-    answersElement.appendChild(button);
+    btn.onclick = () => checkAnswer(index, btn);
+    answersEl.appendChild(btn);
+  });
+
+  nextBtn.style.display = "inline-block";
+  nextBtn.disabled = true;
+  updateTimer();
+
+  timer = setInterval(() => {
+    time--;
+    updateTimer();
+
+    if (time <= 0) {
+      clearInterval(timer);
+      answered = true;
+      disableAnswers();
+      nextBtn.disabled = false;
+    }
+  }, 1000);
+}
+
+function updateTimer() {
+  timerEl.textContent = "वेळ: " + time + " सेकंद";
+}
+
+function checkAnswer(index, btn) {
+  if (answered) return;
+
+  answered = true;
+  clearInterval(timer);
+
+  const correct = questions[current].correct;
+
+  if (index === correct) {
+    score++;
+    btn.style.background = "#b7f7c1";
+  } else {
+    btn.style.background = "#ffbaba";
+    answersEl.children[correct].style.background = "#b7f7c1";
+  }
+
+  disableAnswers();
+  scoreEl.textContent = "गुण: " + score;
+  nextBtn.disabled = false;
+}
+
+function disableAnswers() {
+  document.querySelectorAll(".answer-btn").forEach(btn => {
+    btn.disabled = true;
   });
 }
 
-nextButton.onclick = () => {
-  currentQuestion++;
+nextBtn.onclick = () => {
+  if (!answered) return;
+  current++;
+  showQuestion();
+};
 
-  if (currentQuestion < questions.length) {
-    showQuestion();
-  } else {
-    questionElement.textContent =
-      "Quiz Completed! Your Score: " + score + "/" + questions.length;
-    answersElement.innerHTML = "";
-    nextButton.textContent = "Play Again";
-    nextButton.onclick = () => location.reload();
-  }
+restartBtn.onclick = () => {
+  current = 0;
+  score = 0;
+  scoreEl.textContent = "गुण: 0";
+  restartBtn.style.display = "none";
+  showQuestion();
 };
 
 showQuestion();
