@@ -1,3 +1,4 @@
+
 const questions = [
   {
     question: "भारताची राजधानी कोणती?",
@@ -25,6 +26,8 @@ const questions = [
     correct: 1
   }
 ];
+
+// Sound Effects
 const correctSound = new Audio(
   "https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"
 );
@@ -32,6 +35,7 @@ const correctSound = new Audio(
 const wrongSound = new Audio(
   "https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"
 );
+
 let current = 0;
 let score = 0;
 let time = 15;
@@ -116,6 +120,11 @@ function updateTimer() {
   timerEl.textContent = "वेळ: " + time + " सेकंद";
 }
 
+function playSound(sound) {
+  sound.currentTime = 0;
+  sound.play().catch(() => {});
+}
+
 function checkAnswer(index, btn) {
   if (answered) return;
 
@@ -127,9 +136,11 @@ function checkAnswer(index, btn) {
   if (index === correct) {
     score++;
     btn.style.background = "#b7f7c1";
+    playSound(correctSound);
   } else {
     btn.style.background = "#ffbaba";
     answersEl.children[correct].style.background = "#b7f7c1";
+    playSound(wrongSound);
   }
 
   disableAnswers();
@@ -146,4 +157,43 @@ function disableAnswers() {
 
 nextBtn.onclick = () => {
   if (!answered) return;
-  
+
+  current++;
+  showQuestion();
+};
+
+function finishQuiz() {
+  clearInterval(timer);
+
+  if (score > highScore) {
+    highScore = score;
+    localStorage.setItem("quizHighScore", highScore);
+  }
+
+  questionEl.textContent = "🎉 अभिनंदन!";
+
+  answersEl.innerHTML = `
+    <h2>तुमचा Quiz पूर्ण झाला!</h2>
+    <h1 style="color:#22a45a;">
+      🏆 ${score} / ${questions.length}
+    </h1>
+    <h3 style="color:#6545c5;">
+      सर्वोच्च गुण: ${highScore}
+    </h3>
+    <p>तुम्ही खूप छान खेळलात!</p>
+    <h1>🎊🎉🏆🎊</h1>
+  `;
+
+  timerEl.textContent = "Final Result";
+  updateScore();
+
+  nextBtn.style.display = "none";
+  restartBtn.style.display = "block";
+}
+
+restartBtn.onclick = () => {
+  current = 0;
+  score = 0;
+  updateScore();
+  showQuestion();
+};
