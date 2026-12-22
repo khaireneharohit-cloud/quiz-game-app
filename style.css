@@ -5,59 +5,96 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #667eea, #764ba2);
   min-height: 100vh;
+  padding: 20px;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
 }
 
 .container {
-  background: white;
   width: 100%;
-  max-width: 420px;
-  padding: 30px 20px;
-  border-radius: 20px;
+  max-width: 430px;
+  padding: 30px 22px;
+  background: #ffffff;
+  border-radius: 25px;
   text-align: center;
-  box-shadow: 0 10px 30px #3335;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
 }
 
 h1 {
-  color: #6045c5;
+  color: #6545c5;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #666;
+  font-size: 17px;
+}
+
+#timer {
+  display: inline-block;
+  background: #eee9ff;
+  color: #6545c5;
+  padding: 10px 20px;
+  border-radius: 20px;
+  margin: 20px 0;
 }
 
 #question {
-  font-size: 21px;
-  margin: 25px 0;
+  color: #292344;
+  font-size: 22px;
+  line-height: 1.5;
+  margin: 20px 0;
 }
 
-#answers button {
-  display: block;
+#answers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.answer-btn {
   width: 100%;
-  padding: 14px;
-  margin: 12px 0;
-  border: 2px solid #7658d6;
-  border-radius: 12px;
-  background: white;
-  font-size: 16px;
+  padding: 15px;
+  border: 2px solid #ded6ff;
+  border-radius: 14px;
+  background: #f8f6ff;
+  color: #34275e;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
-#answers button:active {
-  background: #e8e0ff;
+.answer-btn:disabled {
+  opacity: 1;
+  cursor: default;
 }
 
 #score {
+  color: #6545c5;
   font-weight: bold;
-  color: #6045c5;
+  font-size: 20px;
+  margin: 25px 0;
 }
 
-#next {
-  background: #6045c5;
+#next, #restart {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #7658db, #5534b5);
   color: white;
-  padding: 14px 30px;
   border: none;
-  border-radius: 12px;
-  font-size: 16px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+#next:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
