@@ -81,7 +81,7 @@ p {
   margin: 25px 0;
 }
 
-#next, #restart {
+#start, #next, #restart  {
   width: 100%;
   padding: 15px;
   background: linear-gradient(135deg, #7658db, #5534b5);
