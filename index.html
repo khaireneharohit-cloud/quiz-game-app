@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,15 +11,21 @@
 
   <div class="container">
     <h1>🎯 Quiz Master</h1>
-    <p>Welcome to Quiz Game!</p>
+    <p>चला, खेळूया Quiz!</p>
 
-    <h2 id="question">Loading Question...</h2>
+    <h3 id="timer">वेळ: 15 सेकंद</h3>
+
+    <h2 id="question">प्रश्न येथे दिसेल</h2>
 
     <div id="answers"></div>
 
-    <p id="score">Score: 0</p>
+    <p id="score">गुण: 0</p>
 
-    <button id="next">Next Question</button>
+    <button id="next">पुढचा प्रश्न</button>
+
+    <button id="restart" style="display:none">
+      पुन्हा खेळा
+    </button>
   </div>
 
   <script src="script.js"></script>
