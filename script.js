@@ -1,30 +1,10 @@
 
 const questions = [
-  {
-    question: "भारताची राजधानी कोणती?",
-    answers: ["मुंबई", "दिल्ली", "पुणे", "जयपूर"],
-    correct: 1
-  },
-  {
-    question: "महाराष्ट्राची राजधानी कोणती?",
-    answers: ["नाशिक", "पुणे", "मुंबई", "नागपूर"],
-    correct: 2
-  },
-  {
-    question: "भारताचा राष्ट्रीय पक्षी कोणता?",
-    answers: ["मोर", "पोपट", "कावळा", "गरुड"],
-    correct: 0
-  },
-  {
-    question: "एका आठवड्यात किती दिवस असतात?",
-    answers: ["5", "6", "7", "8"],
-    correct: 2
-  },
-  {
-    question: "सूर्य कोणत्या दिशेला उगवतो?",
-    answers: ["पश्चिम", "पूर्व", "उत्तर", "दक्षिण"],
-    correct: 1
-  }
+  { question: "भारताची राजधानी कोणती?", answers: ["मुंबई", "दिल्ली", "पुणे", "जयपूर"], correct: 1 },
+  { question: "महाराष्ट्राची राजधानी कोणती?", answers: ["नाशिक", "पुणे", "मुंबई", "नागपूर"], correct: 2 },
+  { question: "भारताचा राष्ट्रीय पक्षी कोणता?", answers: ["मोर", "पोपट", "कावळा", "गरुड"], correct: 0 },
+  { question: "एका आठवड्यात किती दिवस असतात?", answers: ["5", "6", "7", "8"], correct: 2 },
+  { question: "सूर्य कोणत्या दिशेला उगवतो?", answers: ["पश्चिम", "पूर्व", "उत्तर", "दक्षिण"], correct: 1 }
 ];
 
 let current = 0;
@@ -33,12 +13,24 @@ let time = 15;
 let timer;
 let answered = false;
 
+const welcomeEl = document.getElementById("welcome");
+const quizEl = document.getElementById("quiz");
+const startBtn = document.getElementById("start");
 const questionEl = document.getElementById("question");
 const answersEl = document.getElementById("answers");
 const scoreEl = document.getElementById("score");
 const timerEl = document.getElementById("timer");
 const nextBtn = document.getElementById("next");
 const restartBtn = document.getElementById("restart");
+
+startBtn.onclick = () => {
+  welcomeEl.style.display = "none";
+  quizEl.style.display = "block";
+  current = 0;
+  score = 0;
+  scoreEl.textContent = "गुण: 0";
+  showQuestion();
+};
 
 function showQuestion() {
   clearInterval(timer);
@@ -50,7 +42,7 @@ function showQuestion() {
     answersEl.innerHTML = "";
     timerEl.textContent = "छान खेळलात!";
     nextBtn.style.display = "none";
-    restartBtn.style.display = "inline-block";
+    restartBtn.style.display = "block";
     return;
   }
 
@@ -62,13 +54,14 @@ function showQuestion() {
     const btn = document.createElement("button");
     btn.textContent = answer;
     btn.className = "answer-btn";
-
     btn.onclick = () => checkAnswer(index, btn);
     answersEl.appendChild(btn);
   });
 
-  nextBtn.style.display = "inline-block";
+  nextBtn.style.display = "block";
   nextBtn.disabled = true;
+  restartBtn.style.display = "none";
+
   updateTimer();
 
   timer = setInterval(() => {
@@ -125,8 +118,6 @@ restartBtn.onclick = () => {
   current = 0;
   score = 0;
   scoreEl.textContent = "गुण: 0";
-  restartBtn.style.display = "none";
   showQuestion();
 };
 
-showQuestion();
