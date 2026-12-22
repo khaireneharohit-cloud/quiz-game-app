@@ -36,15 +36,23 @@ function showQuestion() {
   clearInterval(timer);
   answered = false;
   time = 15;
+if (current >= questions.length) {
+  questionEl.textContent = "🎉 अभिनंदन!";
+  answersEl.innerHTML = `
+    <h2 style="color:#6545c5;">
+      तुमचा Quiz पूर्ण झाला!
+    </h2>
+    <h1 style="color:#22a45a;">
+      🏆 ${score} / ${questions.length}
+    </h1>
+    <p>तुम्ही खूप छान खेळलात!</p>
+  `;
 
-  if (current >= questions.length) {
-    questionEl.textContent = "🎉 Quiz पूर्ण झाला!";
-    answersEl.innerHTML = "";
-    timerEl.textContent = "छान खेळलात!";
-    nextBtn.style.display = "none";
-    restartBtn.style.display = "block";
-    return;
-  }
+  timerEl.textContent = "Final Result";
+  nextBtn.style.display = "none";
+  restartBtn.style.display = "block";
+  return;
+}
 
   const q = questions[current];
   questionEl.textContent = q.question;
