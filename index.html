@@ -10,22 +10,25 @@
 <body>
 
   <div class="container">
-    <h1>🎯 Quiz Master</h1>
-    <p>चला, खेळूया Quiz!</p>
 
-    <h3 id="timer">वेळ: 15 सेकंद</h3>
+    <div id="welcome">
+      <h1>🎯 Quiz Master</h1>
+      <p>मराठी प्रश्नमंजुषेत तुमचे स्वागत आहे!</p>
+      <h2>🧠 तुमचे ज्ञान तपासा</h2>
+      <p>प्रत्येक प्रश्नासाठी 15 सेकंद वेळ आहे.</p>
+      <button id="start">🚀 Start Quiz</button>
+    </div>
 
-    <h2 id="question">प्रश्न येथे दिसेल</h2>
+    <div id="quiz" style="display:none;">
+      <h1>🎯 Quiz Master</h1>
+      <p id="timer">वेळ: 15 सेकंद</p>
+      <h2 id="question">प्रश्न</h2>
+      <div id="answers"></div>
+      <p id="score">गुण: 0</p>
+      <button id="next">Next Question</button>
+      <button id="restart" style="display:none;">पुन्हा खेळा</button>
+    </div>
 
-    <div id="answers"></div>
-
-    <p id="score">गुण: 0</p>
-
-    <button id="next">पुढचा प्रश्न</button>
-
-    <button id="restart" style="display:none">
-      पुन्हा खेळा
-    </button>
   </div>
 
   <script src="script.js"></script>
