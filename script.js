@@ -26,7 +26,13 @@ const questions = [
     correct: 1
   }
 ];
+const correctSound = new Audio(
+  "https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"
+);
 
+const wrongSound = new Audio(
+  "https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"
+);
 let current = 0;
 let score = 0;
 let time = 15;
